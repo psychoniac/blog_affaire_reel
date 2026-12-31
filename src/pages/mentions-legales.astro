@@ -1,0 +1,188 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// À personnaliser selon ta situation et ton hébergeur
+const SITE_NAME = "Justice & Faits";
+const SITE_URL = "https://ton-domaine.fr";
+const CONTACT_EMAIL = "contact@ton-domaine.fr";
+const LAST_UPDATED = "31 décembre 2026";
+---
+
+<BaseLayout
+  title={`Mentions légales — ${SITE_NAME}`}
+  description="Mentions légales, hébergement, responsabilité éditoriale et protection des données personnelles."
+>
+  <article class="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-slate-300">
+    <header class="border-b border-slate-800 pb-6">
+      <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">
+        Conformité LCEN · Informations obligatoires
+      </p>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-white">
+        Mentions légales
+      </h1>
+      <p class="mt-2 text-xs text-slate-500">
+        Dernière mise à jour : {LAST_UPDATED}
+      </p>
+    </header>
+
+    <!-- 1. Éditeur du site -->
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-white">1. Éditeur du site</h2>
+      <p>
+        Le site <strong>{SITE_NAME}</strong> (accessible à l'adresse{" "}
+        <a href={SITE_URL} class="text-sky-400 underline">
+          {SITE_URL}
+        </a>
+        ) est un blog éditorial indépendant édité à titre non professionnel /
+        personnel.
+      </p>
+      <p>
+        <strong>Directeur de la publication :</strong> [Prénom Nom — ou mention
+        légale d'anonymat si tu choisis de ne pas publier ton identité civile
+        conformément à l'article 6-III-2° de la LCEN, sous réserve d'avoir
+        transmis tes coordonnées complètes à l'hébergeur].
+      </p>
+      <p>
+        <strong>Contact éditorial :</strong>{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} class="text-sky-400 underline">
+          {CONTACT_EMAIL}
+        </a>
+      </p>
+    </section>
+
+    <!-- 2. Hébergement -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-bold text-white">2. Hébergement</h2>
+      <p class="text-xs text-amber-300/90">
+        (Conserve uniquement le bloc correspondant à ton hébergeur réel et
+        supprime les autres.)
+      </p>
+
+      <div class="rounded-lg border border-slate-800 bg-slate-900/50 p-4 space-y-1">
+        <p class="font-semibold text-slate-100">Option A — Vercel Inc.</p>
+        <p>
+          Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis
+        </p>
+        <p>
+          Site web :{" "}
+          <a
+            href="https://vercel.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sky-400 underline"
+          >
+            vercel.com
+          </a>
+        </p>
+      </div>
+
+      <div class="rounded-lg border border-slate-800 bg-slate-900/50 p-4 space-y-1">
+        <p class="font-semibold text-slate-100">Option B — Netlify Inc.</p>
+        <p>
+          Netlify Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107,
+          États-Unis
+        </p>
+        <p>
+          Site web :{" "}
+          <a
+            href="https://www.netlify.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sky-400 underline"
+          >
+            netlify.com
+          </a>
+        </p>
+      </div>
+
+      <div class="rounded-lg border border-slate-800 bg-slate-900/50 p-4 space-y-1">
+        <p class="font-semibold text-slate-100">
+          Option C — Hébergeur en France (ex. OVHcloud / Scaleway)
+        </p>
+        <p>
+          [Raison sociale de l'hébergeur], [Adresse postale complète en France]
+        </p>
+        <p>
+          Téléphone : [Numéro de contact hébergeur] · Site : [URL hébergeur]
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Propriété intellectuelle et open data -->
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-white">
+        3. Propriété intellectuelle et réutilisation des données publiques
+      </h2>
+      <p>
+        Les analyses, textes originaux, graphiques et mises en page publiés sur{" "}
+        <strong>{SITE_NAME}</strong> sont protégés par le droit d'auteur. Toute
+        reproduction partielle doit mentionner la source et un lien vers
+        l'article d'origine.
+      </p>
+      <p>
+        Les données publiques citées ou interrogées (notamment via l'API{" "}
+        <strong>Judilibre</strong> de la Cour de cassation, la nomenclature{" "}
+        <strong>NATINFo</strong> et les jeux de données du{" "}
+        <strong>SSMSI</strong> / <strong>INSEE</strong>) sont réutilisées sous{" "}
+        <strong>Licence Ouverte 2.0 (Etalab)</strong>. Conformément à la loi,
+        les identités des magistrats et membres du greffe ne sont jamais
+        réutilisées à des fins d'évaluation, d'analyse, de comparaison ou de
+        prédiction de leurs pratiques professionnelles.
+      </p>
+    </section>
+
+    <!-- 4. Responsabilité éditoriale et droit de réponse -->
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-white">
+        4. Responsabilité éditoriale, rectification et droit de réponse
+      </h2>
+      <p>
+        Les contenus de ce site poursuivent un objectif d'information et de
+        décryptage méthodologique. Ils ne constituent en aucun cas un conseil
+        juridique personnalisé.
+      </p>
+      <p>
+        Si vous constatez une erreur factuelle, une évolution procédurale
+        (relaxe, appel, pourvoi) ou souhaitez exercer un droit de réponse ou de
+        rectification, vous pouvez écrire à{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} class="text-sky-400 underline">
+          {CONTACT_EMAIL}
+        </a>{" "}
+        en précisant l'URL de l'article concerné et les éléments justificatifs.
+      </p>
+    </section>
+
+    <!-- 5. Données personnelles & cookies (RGPD) -->
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-white">
+        5. Données personnelles et traceurs (RGPD)
+      </h2>
+      <p>
+        <strong>{SITE_NAME}</strong> ne vend ni ne cède aucune donnée
+        personnelle à des tiers et ne déploie pas de cookies publicitaires. Les
+        éventuelles requêtes effectuées dans l'explorateur de jurisprudence sont
+        traitées côté serveur uniquement pour interroger les API publiques et
+        alimenter un cache technique temporaire sans profilage des visiteurs.
+      </p>
+      <p>
+        Conformément au Règlement Général sur la Protection des Données (RGPD),
+        vous disposez d'un droit d'accès, de rectification et d'effacement des
+        données vous concernant en cas d'échange par e-mail, en écrivant à{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} class="text-sky-400 underline">
+          {CONTACT_EMAIL}
+        </a>
+        .
+      </p>
+    </section>
+
+    <footer class="border-t border-slate-800 pt-6 text-xs text-slate-500">
+      Voir aussi :{" "}
+      <a
+        href="/methodologie-et-conformite"
+        class="text-slate-400 underline hover:text-slate-200"
+      >
+        Charte de méthodologie et conformité open data
+      </a>
+    </footer>
+  </article>
+</BaseLayout>

@@ -76,24 +76,33 @@ const navLinks = [
     <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
       <slot />
     </main>
-
     <footer class="border-t border-slate-800/90 bg-slate-950">
-      <div class="mx-auto max-w-5xl px-4 py-6 text-xs leading-relaxed text-slate-500 sm:px-6">
-        <p class="m-0">
+      <div class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-6 text-xs leading-relaxed text-slate-500 sm:flex-row sm:items-end sm:justify-between sm:px-6">
+        <p class="m-0 max-w-3xl">
           Les analyses publiées sur ce site distinguent explicitement les
           plaintes enregistrées, les procédures en cours et les condamnations
           définitives. Conformément aux règles de l'open data judiciaire en
           France, les données d'identité des magistrats et membres du greffe ne
           sont pas réutilisées à des fins d'évaluation ou de profilage.
         </p>
-        <p class="m-0 mt-2">
+
+        <nav
+          aria-label="Liens légaux et méthodologiques"
+          class="flex shrink-0 flex-wrap items-center gap-4"
+        >
           <a
             href="/methodologie-et-conformite"
-            class="text-slate-400 underline hover:text-slate-200"
+            class="text-slate-400 underline underline-offset-2 transition hover:text-slate-100"
           >
-            Consulter la charte méthodologique et les mentions de conformité
+            Méthodologie &amp; Conformité
           </a>
-        </p>
+          <a
+            href="/mentions-legales"
+            class="text-slate-400 underline underline-offset-2 transition hover:text-slate-100"
+          >
+            Mentions légales
+          </a>
+        </nav>
       </div>
     </footer>
   </body>

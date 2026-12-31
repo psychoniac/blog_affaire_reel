@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { DecisionExplorer } from "../components/DecisionExplorer";
+import MethodBox from "../components/MethodBox.astro";
+---
+
+<BaseLayout
+  title="Explorateur de jurisprudence — Justice & Faits"
+  description="Interrogez les décisions pseudonymisées de l'open data judiciaire (Judilibre) croisées avec la nomenclature pénale NATINFo."
+>
+  <!-- En-tête éditorial -->
+  <section class="mb-8 border-b border-slate-800 pb-6">
+    <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">
+      Outil de vérification · Sources ouvertes
+    </p>
+    <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+      Explorateur de décisions judiciaires
+    </h1>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+      Recherchez des décisions issues de l'API <strong>Judilibre</strong> (Cour
+      de cassation et juridictions ouvertes) et identifiez les qualifications
+      pénales associées grâce à la nomenclature <strong>NATINFo</strong>.
+    </p>
+  </section>
+
+  <!-- Avertissements méthodologiques obligatoires -->
+  <div class="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+    <MethodBox
+      type="limite-donnee"
+      title="Ce que cet outil ne mesure pas"
+      content="L'open data judiciaire ne reflète ni la criminalité réelle (chiffre noir), ni l'exhaustivité des affaires jugées : l'ouverture des décisions de première instance et d'appel est progressive."
+    />
+    <MethodBox
+      type="rappel-juridique"
+      title="Pseudonymisation et non-profilage"
+      content="Toutes les décisions sont pseudonymisées. Conformément à la loi, les données d'identité des magistrats et greffiers ne sont jamais utilisées à des fins d'évaluation ou de profilage."
+    />
+  </div>
+
+  <!-- Îlot React interactif (chargé côté client) -->
+  <DecisionExplorer client:load />
+
+  <!-- Notes de lecture en pied de page de l'outil -->
+  <section class="mt-10 rounded-xl border border-slate-800 bg-slate-900/40 p-5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+    <h2 class="mb-2 text-sm font-bold text-slate-200">
+      Conseils de lecture des résultats
+    </h2>
+    <ul class="list-disc space-y-1.5 pl-5">
+      <li>
+        <strong class="text-slate-200">Nature de l'infraction (NATINF)</strong>{" "}
+        : vérifiez toujours s'il s'agit d'une <em>contravention</em>, d'un{" "}
+        <em>délit</em> ou d'un <em>crime</em> — les médias généralistes
+        confondent fréquemment ces catégories.
+      </li>
+      <li>
+        <strong class="text-slate-200">Degré de juridiction</strong> : un arrêt
+        de cour d'appel (<code>ca</code>) peut encore faire l'objet d'un pourvoi
+        en cassation (<code>cc</code>) et ne constitue donc pas nécessairement
+        une condamnation définitive.
+      </li>
+      <li>
+        <strong class="text-slate-200">Cache serveur</strong> : les requêtes
+        sont mises en cache temporairement côté serveur (PostgreSQL) pour
+        préserver les quotas des API publiques.
+      </li>
+    </ul>
+    <p class="mt-4 mb-0">
+      <a
+        href="/methodologie-et-conformite"
+        class="text-sky-400 underline underline-offset-2 hover:text-sky-300"
+      >
+        Consulter la page complète Méthodologie &amp; Conformité →
+      </a>
+    </p>
+  </section>
+</BaseLayout>

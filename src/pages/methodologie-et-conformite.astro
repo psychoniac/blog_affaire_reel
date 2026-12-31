@@ -1,0 +1,163 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MethodBox from "../components/MethodBox.astro";
+
+const SITE_NAME = "Justice & Faits";
+const LAST_UPDATED = "31 décembre 2026";
+---
+
+<BaseLayout
+  title={`Méthodologie & Conformité — ${SITE_NAME}`}
+  description="Charte éditoriale, règles légales de l'open data judiciaire en France (non-profilage, pseudonymisation) et limites statistiques."
+>
+  <article class="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-slate-300">
+    <!-- En-tête -->
+    <header class="border-b border-slate-800 pb-6">
+      <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">
+        Charte éditoriale · Transparence des données
+      </p>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        Méthodologie et conformité
+      </h1>
+      <p class="mt-3 text-base text-slate-300">
+        Pour contrer les raccourcis et l'effet de loupe des faits divers, chaque
+        article publié sur <strong>{SITE_NAME}</strong> repose sur des sources
+        primaires vérifiables, un vocabulaire juridique précis et
+        l'explicitation systématique des angles morts.
+      </p>
+      <p class="mt-2 text-xs text-slate-500">
+        Dernière mise à jour : {LAST_UPDATED}
+      </p>
+    </header>
+
+    <!-- A. Cadre légal de l'Open Data judiciaire -->
+    <section class="space-y-3" id="non-profilage">
+      <h2 class="text-xl font-bold text-white">
+        1. Cadre légal de l'Open Data judiciaire (non-profilage)
+      </h2>
+      <p>
+        Les décisions de justice présentées ou indexées sur ce site proviennent
+        de bases publiques en libre accès (notamment l'API{" "}
+        <strong>Judilibre</strong> de la Cour de cassation sous{" "}
+        <strong>Licence Ouverte 2.0</strong>).
+      </p>
+      <MethodBox
+        type="rappel-juridique"
+        title="Interdiction stricte du profilage des magistrats"
+        content="Conformément aux dispositions légales encadrant la réutilisation des données de justice en France (article L.111-13 du Code de l'organisation judiciaire et article L.10 du Code de justice administrative), les données d'identité des magistrats et des membres du greffe ne sont jamais réutilisées dans le but ou avec pour effet d'évaluer, d'analyser, de comparer ou de prédire leurs pratiques professionnelles réelles ou supposées."
+      />
+    </section>
+
+    <!-- B. Pseudonymisation et protection des personnes -->
+    <section class="space-y-3" id="pseudonymisation">
+      <h2 class="text-xl font-bold text-white">
+        2. Pseudonymisation et protection des personnes
+      </h2>
+      <p>
+        Les décisions issues de l'open data judiciaire font l'objet d'une
+        occultation préalable des noms et prénoms des parties et des tiers. Ce
+        site s'interdit toute tentative de réidentification manuelle ou par
+        croisement de sources externes (articles de presse locale, réseaux
+        sociaux) afin de préserver la vie privée des personnes impliquées et le
+        droit à l'oubli.
+      </p>
+    </section>
+
+    <!-- C. Présomption d'innocence et temporalité judiciaire -->
+    <section class="space-y-3" id="presomption-innocence">
+      <h2 class="text-xl font-bold text-white">
+        3. Présomption d'innocence et temporalité judiciaire
+      </h2>
+      <p>
+        Chaque article affiche un bandeau automatique distinguant explicitement
+        le stade de la procédure :
+      </p>
+      <ul class="list-disc space-y-1.5 pl-5 text-slate-300">
+        <li>
+          <strong class="text-slate-100">
+            Signalement / plainte enregistrée
+          </strong>{" "}
+          : un fait déclaré à la police ou à la gendarmerie, avant toute
+          instruction ou jugement.
+        </li>
+        <li>
+          <strong class="text-slate-100">
+            Enquête en cours / mise en examen
+          </strong>{" "}
+          : indices graves ou concordants justifiant une investigation, sans
+          préjuger de la culpabilité.
+        </li>
+        <li>
+          <strong class="text-slate-100">
+            Jugement de première instance ou d'appel
+          </strong>{" "}
+          : décision susceptible de recours (appel ou pourvoi en cassation).
+        </li>
+        <li>
+          <strong class="text-slate-100">Condamnation définitive</strong> :
+          décision devenue irrévocable après épuisement des voies de recours.
+        </li>
+      </ul>
+      <p>
+        Sauf mention explicite d'une décision devenue irrévocable, toute
+        personne mise en cause reste présumée innocente.
+      </p>
+    </section>
+
+    <!-- D. Limites statistiques et sources -->
+    <section class="space-y-3" id="limites-statistiques">
+      <h2 class="text-xl font-bold text-white">
+        4. Limites statistiques et croisement des sources
+      </h2>
+      <p>
+        Aucun jeu de données pris isolément ne mesure l'intégralité de la
+        délinquance. Ce blog s'appuie sur le croisement de trois types de
+        sources complémentaires :
+      </p>
+      <ol class="list-decimal space-y-2.5 pl-5 text-slate-300">
+        <li>
+          <strong class="text-slate-100">
+            Les statistiques de la délinquance enregistrée (SSMSI / Ministère de
+            l'Intérieur)
+          </strong>{" "}
+          : elles mesurent l'activité d'enregistrement des forces de sécurité
+          (plaintes et constats), et excluent donc les faits non déclarés.
+        </li>
+        <li>
+          <strong class="text-slate-100">Les enquêtes de victimation</strong>{" "}
+          (ex. <em>Vécu et ressenti en matière de sécurité</em>) : réalisées sur
+          échantillon représentatif, elles permettent d'estimer une partie du «
+          chiffre noir » des infractions non portées à la connaissance des
+          autorités.
+        </li>
+        <li>
+          <strong class="text-slate-100">
+            Les données de l'institution judiciaire
+          </strong>{" "}
+          (décisions publiées via Judilibre, nomenclature NATINFo, annuaires
+          statistiques de la Justice) : elles reflètent l'activité des tribunaux
+          avec un décalage temporel inhérent aux délais de procédure.
+        </li>
+      </ol>
+
+      <MethodBox
+        type="limite-donnee"
+        title="Ce que nos analyses rappellent systématiquement"
+        content="Une variation d'une année sur l'autre peut s'expliquer par un changement de loi, une évolution de la propension à porter plainte ou une modification des consignes d'enregistrement statistique, et non nécessairement par une hausse ou une baisse réelle des faits."
+      />
+    </section>
+
+    <!-- Pied de page de la charte -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500">
+      <a href="/explorateur" class="text-sky-400 underline hover:text-sky-300">
+        Tester l'explorateur de jurisprudence →
+      </a>
+      <a
+        href="/mentions-legales"
+        class="text-slate-400 underline hover:text-slate-200"
+      >
+        Mentions légales et hébergement
+      </a>
+    </footer>
+  </article>
+</BaseLayout>
