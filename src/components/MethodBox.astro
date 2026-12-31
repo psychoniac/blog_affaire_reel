@@ -1,0 +1,55 @@
+---
+
+    interface Props {
+    type ?: "rappel-juridique" | "limite-donnee" | "definition" | "note-source";
+    title: string;
+    content ?: string;
+}
+
+const { type = "rappel-juridique", title, content } = Astro.props;
+
+const styles = {
+    "rappel-juridique": {
+        border: "border-amber-500/60",
+        bg: "bg-amber-950/20",
+        badge: "bg-amber-500/20 text-amber-300",
+        label: "Rappel juridique",
+    },
+    "limite-donnee": {
+        border: "border-rose-500/60",
+        bg: "bg-rose-950/20",
+        badge: "bg-rose-500/20 text-rose-300",
+        label: "Limite méthodologique",
+    },
+    definition: {
+        border: "border-sky-500/60",
+        bg: "bg-sky-950/20",
+        badge: "bg-sky-500/20 text-sky-300",
+        label: "Définition",
+    },
+    "note-source": {
+        border: "border-emerald-500/60",
+        bg: "bg-emerald-950/20",
+        badge: "bg-emerald-500/20 text-emerald-300",
+        label: "Traçabilité",
+    },
+}[type];
+---
+
+    <aside
+        class={`my-6 rounded-lg border-l-4 p-4 sm:p-5 ${styles.border} ${styles.bg}`}
+        aria-label={title}
+    >
+        <div class="mb-2 flex flex-wrap items-center gap-2">
+            <span
+                class={`rounded px-2 py-0.5 text-xs font-semibold uppercase tracking-wide ${styles.badge}`}
+            >
+                {styles.label}
+            </span>
+            <h3 class="m-0 text-sm font-bold text-slate-100 sm:text-base">{title}</h3>
+        </div>
+
+        <div class="text-sm leading-relaxed text-slate-300">
+            {content ? <p class="m-0">{content}</p> : <slot />}
+        </div>
+    </aside>

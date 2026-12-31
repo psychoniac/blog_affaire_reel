@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles", ({ data }) => {
+    return import.meta.env.PROD ? data.brouillon !== true : true;
+  });
+
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: CollectionEntry<"articles">;
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  statutProcedural,
+  perimetreTemporel,
+  juridictionsConcernees,
+  codesNatinf,
+  sources,
+  limitesMethodologiques,
+  tags,
+} = article.data;
+
+const statutConfig = {
+  etude_statistique: {
+    label: "Étude statistique",
+    desc: "Analyse basée sur des séries agrégées. Ne vise aucun dossier individuel.",
+    classes: "border-sky-500/50 bg-sky-950/30 text-sky-200",
+  },
+  condamnation_definitive: {
+    label: "Condamnation définitive",
+    desc: "Décision devenue irrévocable (voies de recours épuisées).",
+    classes: "border-emerald-500/50 bg-emerald-950/30 text-emerald-200",
+  },
+  appel_ou_pourvoi_en_cours: {
+    label: "Recours en cours · Présomption d'innocence",
+    desc: "Affaire non définitivement jugée. Toute personne mise en cause reste présumée innocente.",
+    classes: "border-amber-500/60 bg-amber-950/30 text-amber-200",
+  },
+  analyse_jurisprudentielle: {
+    label: "Analyse jurisprudentielle",
+    desc: "Étude de la motivation et de l'application du droit à partir de décisions pseudonymisées.",
+    classes: "border-indigo-500/50 bg-indigo-950/30 text-indigo-200",
+  },
+  decrytage_fait_divers: {
+    label: "Décryptage factuel",
+    desc: "Vérification d'une séquence médiatique à partir des pièces et statistiques publiques disponibles.",
+    classes: "border-purple-500/50 bg-purple-950/30 text-purple-200",
+  },
+}[statutProcedural];
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("fr-FR", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+---
+
+<BaseLayout description="{description}" title="{title}" />

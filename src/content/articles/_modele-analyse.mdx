@@ -1,0 +1,54 @@
+---
+title: "Vols avec violence : ce que montrent réellement les données 2019–2025"
+description: "Analyse comparative entre les chiffres des plaintes enregistrées par le SSMSI et les condamnations prononcées."
+pubDate: 2026-12-31
+statutProcedural: "etude_statistique"
+perimetreTemporel: "Janvier 2019 – Décembre 2025"
+juridictionsConcernees: ["France entière (périmètre police et gendarmerie)"]
+codesNatinf: ["1234", "5678"]
+sources:
+  - titre: "Base des crimes et délits enregistrés par la police et la gendarmerie"
+    organisme: "SSMSI / Ministère de l'Intérieur"
+    url: "https://www.data.gouv.fr/"
+    dateConsultation: 2026-12-30
+  - titre: "Jurisprudence indicative sur la qualification d'arme par destination"
+    organisme: "Cour de cassation (API Judilibre)"
+    url: "https://www.courdecassation.fr/"
+    identifiantDocument: "ECLI:FR:CCASS:XXXX"
+    dateConsultation: 2026-12-30
+limitesMethodologiques:
+  - "Les chiffres du SSMSI mesurent les faits enregistrés (plaintes), non la délinquance réelle (chiffre noir)."
+  - "Les décisions issues de Judilibre sont en cours d'ouverture progressive et ne représentent pas l'exhaustivité des tribunaux de première instance."
+tags: ["statistiques", "ssmsi", "methodologie"]
+brouillon: true
+---
+
+import MethodBox from "../../components/MethodBox.astro";
+
+## Ce que disent les faits (en bref)
+
+Résumé factuel et neutre en 3 à 4 phrases, distinguant clairement la **variation statistique**, la **médiatisation** et le **cadre juridique**.
+
+<MethodBox
+  type="rappel-juridique"
+  title="Qualification pénale retenue"
+  content="Rappeler ici la différence entre une plainte enregistrée, une garde à vue, une mise en examen et une condamnation définitive."
+/>
+
+## 1. Contexte et discours vérifié
+
+Exposer de manière précise et sourcée la séquence médiatique ou l'affirmation chiffrée examinée, sans extrapolation ni procès d'intention.
+
+## 2. Analyse des données primaires
+
+### Évolution temporelle et périmètre
+Présenter les données en valeurs absolues **et** rapportées à la population (taux pour 1 000 ou 100 000 habitants) pour éviter les effets d'échelle démographique.
+
+### Ce que confirme l'analyse jurisprudentielle
+Croiser les statistiques avec des exemples concrets de décisions de justice pseudonymisées (ex: motifs retenus, échelle des peines prononcées) afin d'illustrer la réalité de la réponse pénale.
+
+## 3. Ce que les chiffres ne permettent pas de dire
+
+Section indispensable pour garder une ligne éditoriale irréprochable :
+* Changements éventuels de nomenclature ou d'enregistrement policier sur la période étudiée.
+* Délais moyens de jugement entre la commission d'un fait et sa traduction statistique côté justice.

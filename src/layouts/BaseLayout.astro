@@ -1,0 +1,100 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Analyses factuelles et chiffrées sur la criminalité et la justice en France, fondées sur les sources publiques et l'open data judiciaire.",
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  { href: "/", label: "Articles" },
+  { href: "/explorateur", label: "Explorateur" },
+  { href: "/methodologie-et-conformite", label: "Méthode & Conformité" },
+];
+---
+
+<!doctype html>
+<html lang="fr" class="bg-slate-950 text-slate-100 antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body class="flex min-h-screen flex-col bg-slate-950 text-slate-100">
+    <header class="sticky top-0 z-20 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <a
+          href="/"
+          class="flex items-center gap-2.5 text-slate-100 hover:opacity-90"
+        >
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded border border-emerald-500/50 bg-emerald-950/40 font-mono text-sm font-bold text-emerald-300">
+            J/F
+          </span>
+          <div>
+            <span class="block text-sm font-bold tracking-tight sm:text-base">
+              Justice &amp; Faits
+            </span>
+            <span class="block font-mono text-[11px] text-slate-400">
+              Open data · Sources primaires
+            </span>
+          </div>
+        </a>
+
+        <nav
+          aria-label="Navigation principale"
+          class="flex items-center gap-1 sm:gap-2"
+        >
+          {navLinks.map((link) => {
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+
+            return (
+              <a
+                href={link.href}
+                class={`rounded-md px-3 py-1.5 text-xs font-medium transition sm:text-sm ${
+                  isActive
+                    ? "bg-slate-800 text-white"
+                    : "text-slate-400 hover:bg-slate-900 hover:text-slate-100"
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-800/90 bg-slate-950">
+      <div class="mx-auto max-w-5xl px-4 py-6 text-xs leading-relaxed text-slate-500 sm:px-6">
+        <p class="m-0">
+          Les analyses publiées sur ce site distinguent explicitement les
+          plaintes enregistrées, les procédures en cours et les condamnations
+          définitives. Conformément aux règles de l'open data judiciaire en
+          France, les données d'identité des magistrats et membres du greffe ne
+          sont pas réutilisées à des fins d'évaluation ou de profilage.
+        </p>
+        <p class="m-0 mt-2">
+          <a
+            href="/methodologie-et-conformite"
+            class="text-slate-400 underline hover:text-slate-200"
+          >
+            Consulter la charte méthodologique et les mentions de conformité
+          </a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
